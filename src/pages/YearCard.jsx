@@ -7,6 +7,10 @@
 // Two cards, and only what is true for each customer. Someone who
 // ordered this year sees their year: orders, favourite, first month,
 // busiest month. Someone who did not sees thanks, never invented figures.
+//
+// 11 Dec 2026: the card goes on WhatsApp (its picture is drawn on the server,
+// storefront/services/year_card_image.py, to match this page). No calendar
+// emoji: phones print a date on it ("July 17") beside "March, your first order".
 
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
@@ -128,7 +132,7 @@ export default function YearCard() {
               <div className="grid grid-cols-3 gap-2">
                 <Tile emoji="📋" value={<CountUp to={s.orders} />} label={s.orders === 1 ? 'order' : 'orders'} delay={0.3} />
                 {s.favourite && <Tile emoji="🖼️" value={s.favourite} label="your favourite" delay={0.4} />}
-                {s.first_month && <Tile emoji="📅" value={s.first_month} label="your first order" delay={0.5} />}
+                {s.first_month && <Tile emoji="🌱" value={s.first_month} label="your first order" delay={0.5} />}
               </div>
               {s.biggest_month && (
                 <div className="yc-rise mt-3 rounded-xl px-3 py-2.5 flex gap-3 items-center text-[13px] leading-snug"
@@ -145,7 +149,7 @@ export default function YearCard() {
           ) : (
             <>
               <div className="grid grid-cols-3 gap-2">
-                <Tile emoji="📅" value="" label="Another year together" delay={0.3} />
+                <Tile emoji="🎉" value="" label="Another year together" delay={0.3} />
                 <Tile emoji="🤝" value="" label="Your trust and support" delay={0.4} />
                 <Tile emoji="❤️" value="" label="It means a lot" delay={0.5} />
               </div>
@@ -157,7 +161,7 @@ export default function YearCard() {
               <div className="yc-rise mt-2.5 rounded-xl px-3 py-2.5 flex gap-3 items-center text-[13px] leading-snug"
                    style={{ border: '1px solid #f0d9a8', background: '#fffaf1', animationDelay: '.8s' }}>
                 <span className="text-[24px]" aria-hidden="true">🖨️</span>
-                <span><b>Banners, cards, flyers, stickers and more,</b> ready when you are. You can now order from your phone, too.</span>
+                <span><b>Banners, cards, flyers, stickers and more,</b> ready when you are. You can now send us your files on WhatsApp, too.</span>
               </div>
               <p className="yc-rise mt-4 text-center text-[14px] leading-relaxed" style={{ animationDelay: '.9s' }}>
                 <b className="block text-[15.5px]" style={{ color: '#c4141a' }}>Thank you for choosing Farhat.</b>
